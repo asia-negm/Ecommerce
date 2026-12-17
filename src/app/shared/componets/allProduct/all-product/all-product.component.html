@@ -8,11 +8,11 @@
     </div>
 
     <!-- Products Grid (Tailwind Display Grid) -->
+     <h2>All Product Component Works</h2>
+<p>{{ products().length }}</p>
     <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-5">
       @for(product of  products() ; track product._id ){
-        @if(flag()){
-
-          @if(product.ratingsAverage > 4){
+        @if(!flag() || product.ratingsAverage > 4){
 
             <div class="group relative bg-white border border-gray-100  rounded-2xl p-3.5 shadow-xs hover:shadow-md transition-shadow duration-300 flex flex-col justify-between">
              <div [routerLink]="['/p-details' , product.id]">
@@ -71,7 +71,7 @@
                     </button>
                 </div>
             </div>
-          }
+
         }
       }
 

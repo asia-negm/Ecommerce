@@ -43,6 +43,11 @@ export const routes: Routes = [
     title: 'Fresh-Cart | Register'
   },
   {
+    path: 'changePassword',
+    loadComponent: () => import('./features/restpassword/restpassword/restpassword.component').then(m => m.RestpasswordComponent),
+    title: 'Fresh-Cart | changePassord'
+  },
+  {
     path: 'p-details/:id',
     loadComponent: () => import('./p-details/p-details.component').then(m => m.PDetailsComponent),
     title: 'Fresh-Cart | '

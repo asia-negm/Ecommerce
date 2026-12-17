@@ -19,3 +19,84 @@
 body{
 	font-family: "Saira Condensed", sans-serif;
 }
+
+/* Comment composer: global fallback so app-level styles cannot leave native controls unstyled. */
+app-create-comment { display: block; width: 100%; }
+app-create-comment .comment-composer {
+  display: grid;
+  grid-template-columns: 2.8rem minmax(0, 1fr);
+  align-items: start;
+  gap: .7rem;
+  width: 100%;
+  padding: 1rem 1.25rem;
+  background: #f7f8fa;
+  border: 1px solid #e0e5ed;
+  border-radius: 1rem;
+  box-shadow: 0 2px 5px rgb(20 35 55 / 8%);
+}
+app-create-comment .composer-avatar {
+  display: grid;
+  grid-column: 1;
+  grid-row: 1;
+  width: 2.8rem;
+  height: 2.8rem;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 45% 5%, #020914 0 27%, transparent 29%), radial-gradient(ellipse at 70% 74%, #0784d9 0 31%, transparent 33%), radial-gradient(ellipse at 28% 57%, #07a5e9 0 24%, transparent 26%), linear-gradient(140deg, #020814, #0879c8);
+}
+app-create-comment .composer-box {
+  display: flex;
+  grid-column: 2;
+  grid-row: 1;
+  min-width: 0;
+  min-height: 7.9rem;
+  flex-direction: column;
+  padding: .9rem 1.1rem .55rem;
+  background: #eef1f5;
+  border: 1px solid #dce3ed;
+  border-radius: 1.2rem;
+}
+app-create-comment .composer-box textarea {
+  display: block;
+  width: 100%;
+  min-height: 3.7rem;
+  flex: 1;
+  resize: none;
+  color: #26364b;
+  background: transparent;
+  border: 0;
+  outline: 0;
+  font: inherit;
+  font-size: 1rem;
+}
+app-create-comment .composer-box textarea::placeholder { color: #6b7f9b; opacity: 1; }
+app-create-comment .composer-tools { display: flex; align-items: center; justify-content: space-between; }
+app-create-comment .composer-tools { width: 100%; }
+app-create-comment .composer-attachments { display: flex; align-items: center; gap: .65rem; }
+app-create-comment .composer-tools button {
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  color: #687f9d;
+  background: transparent;
+  border: 0;
+  border-radius: 50%;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+app-create-comment .composer-tools button:hover { background: #e1e7ef; }
+app-create-comment .composer-tools .send-comment {
+  width: 2.8rem;
+  height: 2.8rem;
+  color: #fff;
+  background: #91bcfb;
+  box-shadow: 0 2px 5px rgb(35 75 130 / 18%);
+}
+app-create-comment .composer-tools .send-comment:hover { background: #75aafa; }
+@media (max-width: 520px) {
+  app-create-comment .comment-composer { grid-template-columns: 2.3rem minmax(0, 1fr); gap: .55rem; padding: .75rem; }
+  app-create-comment .composer-avatar { width: 2.3rem; height: 2.3rem; }
+  app-create-comment .composer-box { min-height: 7.2rem; padding: .75rem .85rem .5rem; }
+}

@@ -1,14 +1,15 @@
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { Component, inject, OnInit ,signal } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { ProductsService } from '../core/services/products.service';
 import { IProducts } from '../core/models/product/iproducts.interface';
 import { CarouselModule, OwlOptions } from 'ngx-owl-carousel-o';
 import { CartService } from '../core/services/cart/cart.service';
 import { ToastrService } from 'ngx-toastr';
+import { CreateCommentComponent } from '../create-comment/create-comment.component';
 
 
 @Component({
-  imports: [CarouselModule],
+  imports: [CarouselModule, CreateCommentComponent],
   selector: 'app-p-details',
   styleUrl: './p-details.component.css',
   templateUrl: './p-details.component.html',

@@ -23,9 +23,19 @@ export const routes: Routes = [
     title: 'Fresh-Cart | Brands'
   },
   {
+    path: 'contact-us',
+    loadComponent: () => import('./contact-us/contact-us.component').then(m => m.ContactUsComponent),
+    title: 'Fresh-Cart | Contact Us'
+  },
+  {
     path: 'categories',
     loadComponent: () => import('./categories/categories.component').then(m => m.CategoriesComponent),
     title: 'Fresh-Cart | Categories'
+  },
+  {
+    path: 'wishlist',
+    loadComponent: () => import('./wishlist/wishlist.component').then(m => m.WishlistComponent),
+    title: 'Fresh-Cart | Wishlist'
   },
   {
     path: 'shop',

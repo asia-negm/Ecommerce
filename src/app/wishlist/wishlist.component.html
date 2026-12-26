@@ -1,1 +1,90 @@
-<p>wishlist works!</p>
+<main class="wishlist-page">
+  <header class="wishlist-heading">
+    <nav class="wishlist-breadcrumb" aria-label="Breadcrumb">
+      <a routerLink="/home">Home</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Wishlist</span>
+    </nav>
+
+    <div class="wishlist-title-row">
+      <span class="wishlist-title-icon" aria-hidden="true"><i class="fa-solid fa-heart"></i></span>
+      <div>
+        <h1>My Wishlist</h1>
+        <p>{{ items().length }} {{ items().length === 1 ? 'item' : 'items' }} saved</p>
+      </div>
+    </div>
+  </header>
+
+  @if (isLoading()) {
+    <p class="wishlist-status" role="status">Loading your wishlist...</p>
+  } @else if (errorMessage()) {
+    <p class="wishlist-status wishlist-status--error" role="alert">{{ errorMessage() }}</p>
+  } @else if (items().length === 0) {
+    <section class="wishlist-empty">
+      <span class="wishlist-empty__icon" aria-hidden="true"><i class="fa-regular fa-heart"></i></span>
+      <h2>Your wishlist is empty</h2>
+      <p>Browse products and save your favorites here. Sign in to sync your wishlist across devices.</p>
+      <a routerLink="/shop" class="wishlist-browse-button">Browse Products <i class="fa-solid fa-arrow-right"></i></a>
+      <a routerLink="/login" class="wishlist-signin-button">Sign In</a>
+    </section>
+  } @else {
+    <section class="wishlist-list" aria-label="Saved products">
+      <div class="wishlist-list__header" aria-hidden="true">
+        <span>Product</span>
+        <span>Price</span>
+        <span>Status</span>
+        <span>Actions</span>
+      </div>
+
+      @for (item of items(); track item._id) {
+        <article class="wishlist-item">
+          <div class="wishlist-item__product">
+            <a [routerLink]="['/p-details', item.id]" class="wishlist-item__image">
+              <img [src]="item.imageCover" [alt]="item.title" />
+            </a>
+            <div>
+              <a [routerLink]="['/p-details', item.id]" class="wishlist-item__name">{{ item.title }}</a>
+              <p>{{ item.category.name }}</p>
+            </div>
+          </div>
+
+          <strong class="wishlist-item__price">{{ item.price }} EGP</strong>
+
+          <span class="wishlist-item__stock" [class.wishlist-item__stock--out]="item.quantity <= 0">
+            <i class="fa-solid fa-circle" aria-hidden="true"></i>
+            {{ item.quantity > 0 ? 'In Stock' : 'Out of Stock' }}
+          </span>
+
+          <div class="wishlist-item__actions">
+            @if (isInCart(item._id)) {
+              <a routerLink="/cart" class="wishlist-cart-button wishlist-cart-button--added">
+                <i class="fa-solid fa-check" aria-hidden="true"></i>
+                View Cart
+              </a>
+            } @else {
+              <button
+                type="button"
+                class="wishlist-cart-button"
+                [disabled]="item.quantity <= 0"
+                (click)="addToCart(item._id)"
+              >
+                <i class="fa-solid fa-cart-shopping" aria-hidden="true"></i>
+                Add to Cart
+              </button>
+            }
+            <button
+              type="button"
+              class="wishlist-remove-button"
+              [attr.aria-label]="'Remove ' + item.title + ' from wishlist'"
+              (click)="removeItem(item._id)"
+            >
+              <i class="fa-regular fa-trash-can" aria-hidden="true"></i>
+            </button>
+          </div>
+        </article>
+      }
+    </section>
+  }
+
+  <a routerLink="/shop" class="wishlist-continue">← Continue Shopping</a>
+</main>

@@ -1,1 +1,46 @@
-<p>brands works!</p>
+<section class="brands-hero" aria-labelledby="brands-title">
+  <div class="brands-hero__content">
+    <nav class="brands-hero__breadcrumb" aria-label="Breadcrumb">
+      <a href="/home">Home</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Brands</span>
+    </nav>
+
+    <div class="brands-hero__heading">
+      <span class="brands-hero__icon" aria-hidden="true">
+        <i class="fa-solid fa-tags"></i>
+      </span>
+      <div>
+        <h1 id="brands-title">Top Brands</h1>
+        <p>Shop from your favorite brands</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main class="brands-content">
+  @if (isLoading()) {
+    <p class="brands-status" role="status">Loading brands...</p>
+  } @else if (errorMessage()) {
+    <p class="brands-status brands-status--error" role="alert">{{ errorMessage() }}</p>
+  } @else if (brands().length === 0) {
+    <p class="brands-status">No brands found.</p>
+  } @else {
+    <section class="brands-grid" aria-label="All brands">
+      @for (brand of brands(); track brand._id) {
+        <article class="brand-card">
+          <div class="brand-card__logo-wrap">
+            <img
+              [src]="brand.image"
+              [alt]="brand.name + ' logo'"
+              class="brand-card__logo"
+              loading="lazy"
+            />
+          </div>
+          <h2>{{ brand.name }}</h2>
+          <span class="brand-card__view" aria-hidden="true">View Products&nbsp; →</span>
+        </article>
+      }
+    </section>
+  }
+</main>

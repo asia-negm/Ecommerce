@@ -1,0 +1,139 @@
+<section class="contact-hero" aria-labelledby="contact-title">
+  <div class="contact-hero__content">
+    <nav class="contact-hero__breadcrumb" aria-label="Breadcrumb">
+      <a href="/home">Home</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Contact Us</span>
+    </nav>
+
+    <div class="contact-hero__heading">
+      <span class="contact-hero__icon" aria-hidden="true">
+        <i class="fa-solid fa-headset"></i>
+      </span>
+      <div>
+        <h1 id="contact-title">Contact Us</h1>
+        <p>We'd love to hear from you. Get in touch with our team.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main class="contact-content">
+  <aside class="contact-sidebar" aria-label="Contact information">
+    <section class="contact-info-card">
+      <span class="contact-info-card__icon"><i class="fa-solid fa-phone"></i></span>
+      <div>
+        <h2>Phone</h2>
+        <p>Mon-Fri from 8am to 6pm</p>
+        <a href="tel:+18001234567">+1 (800) 123-4567</a>
+      </div>
+    </section>
+
+    <section class="contact-info-card">
+      <span class="contact-info-card__icon"><i class="fa-solid fa-envelope"></i></span>
+      <div>
+        <h2>Email</h2>
+        <p>We'll respond within 24 hours</p>
+        <a href="mailto:support@freshcart.com">support@freshcart.com</a>
+      </div>
+    </section>
+
+    <section class="contact-info-card">
+      <span class="contact-info-card__icon"><i class="fa-solid fa-location-dot"></i></span>
+      <div>
+        <h2>Office</h2>
+        <p>123 Commerce Street<br />New York, NY 10001<br />United States</p>
+      </div>
+    </section>
+
+    <section class="contact-info-card">
+      <span class="contact-info-card__icon"><i class="fa-solid fa-clock"></i></span>
+      <div>
+        <h2>Business Hours</h2>
+        <p>Monday - Friday: 8am - 6pm<br />Saturday: 9am - 4pm<br />Sunday: Closed</p>
+      </div>
+    </section>
+
+    <section class="contact-info-card contact-social-card">
+      <h2>Follow Us</h2>
+      <div class="contact-social-links">
+        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+      </div>
+    </section>
+  </aside>
+
+  <div class="contact-main-column">
+    <section class="contact-form-card" aria-labelledby="contact-form-title">
+      <div class="contact-form-heading">
+        <span class="contact-info-card__icon"><i class="fa-solid fa-headset"></i></span>
+        <div>
+          <h2 id="contact-form-title">Send us a Message</h2>
+          <p>Fill out the form and we'll get back to you</p>
+        </div>
+      </div>
+
+      <form [formGroup]="contactForm" (ngSubmit)="submitContactForm()" novalidate>
+        <div class="contact-form-row">
+          <label>
+            <span>Full Name</span>
+            <input type="text" formControlName="fullName" placeholder="John Doe" autocomplete="name" />
+            @if (contactForm.get('fullName')?.touched && contactForm.get('fullName')?.invalid) {
+              <small>Please enter your name.</small>
+            }
+          </label>
+
+          <label>
+            <span>Email Address</span>
+            <input type="email" formControlName="email" placeholder="john@example.com" autocomplete="email" />
+            @if (contactForm.get('email')?.touched && contactForm.get('email')?.invalid) {
+              <small>Please enter a valid email address.</small>
+            }
+          </label>
+        </div>
+
+        <label class="contact-form-field">
+          <span>Subject</span>
+          <select formControlName="subject">
+            <option value="" disabled>Select a subject</option>
+            <option value="order">Order question</option>
+            <option value="shipping">Shipping and delivery</option>
+            <option value="returns">Returns and refunds</option>
+            <option value="product">Product question</option>
+            <option value="other">Other</option>
+          </select>
+          @if (contactForm.get('subject')?.touched && contactForm.get('subject')?.invalid) {
+            <small>Please select a subject.</small>
+          }
+        </label>
+
+        <label class="contact-form-field">
+          <span>Message</span>
+          <textarea formControlName="message" rows="6" placeholder="How can we help you?"></textarea>
+          @if (contactForm.get('message')?.touched && contactForm.get('message')?.invalid) {
+            <small>Please enter a message (at least 10 characters).</small>
+          }
+        </label>
+
+        @if (formMessage()) {
+          <p class="contact-form-notice" role="status">{{ formMessage() }}</p>
+        }
+
+        <button class="contact-submit" type="submit">
+          <i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Send Message
+        </button>
+      </form>
+    </section>
+
+    <aside class="contact-help-card">
+      <span class="contact-info-card__icon"><i class="fa-solid fa-circle-question"></i></span>
+      <div>
+        <h2>Looking for quick answers?</h2>
+        <p>Check out our Help Center for frequently asked questions about orders, shipping, returns, and more.</p>
+        <a href="#">Visit Help Center <span aria-hidden="true">→</span></a>
+      </div>
+    </aside>
+  </div>
+</main>

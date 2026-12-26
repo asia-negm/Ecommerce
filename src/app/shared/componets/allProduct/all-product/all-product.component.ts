@@ -7,6 +7,7 @@ import { NgxSpinnerService } from 'ngx-spinner';
 import { IProducts } from '../../../../core/models/product/iproducts.interface';
 import { RouterLink } from '@angular/router';
 import { CurrencyPipe } from '@angular/common';
+import { WishlistService } from '../../../../core/services/wishlist/wishlist.service';
 
 @Component({
   imports: [CurrencyPipe, RouterLink],
@@ -19,6 +20,7 @@ export class AllProductComponent {
   private _CartService = inject(CartService)
   private _ToastrService = inject(ToastrService)
   private _CookieService = inject(CookieService)
+  readonly _WishlistService = inject(WishlistService)
   private _NgxSpinnerService = inject(NgxSpinnerService)
   products = signal<IProducts[]>([]);
 
@@ -26,7 +28,22 @@ export class AllProductComponent {
 
 
 ngOnInit(): void {
+ this.loadWishlistState()
  this.GetAllProducts()
+}
+
+loadWishlistState(): void {
+  if (this._CookieService.check('token') || this._CookieService.check('userToken')) {
+    this._WishlistService.GetLoggedUserWishlist().subscribe({
+      next: (res) => {
+        const products = Array.isArray(res.data) ? res.data : [];
+        this._WishlistService.setProductIds(products.map((item: any) => item.product?._id ?? item.product?.id ?? item._id ?? item.id));
+      },
+      error: () => this._WishlistService.setProductIds([]),
+    });
+  } else {
+    this._WishlistService.loadGuestWishlist();
+  }
 }
 
 GetAllProducts(){
@@ -47,7 +64,7 @@ GetAllProducts(){
 }
 
 addToProduct(p_id:string){
-  if(this._CookieService.get('userToken')){
+  if(this._CookieService.check('token') || this._CookieService.check('userToken')){
     this._CartService.AddProductToCart(p_id).subscribe({
       next:(res)=>{
         this._ToastrService.success(res.message , 'Add To Cart')
@@ -56,21 +73,42 @@ addToProduct(p_id:string){
     })
 
   }else{
-    let unLoggedCart = localStorage.getItem('unLoggedCart')
-    if(unLoggedCart){
-      let cart = JSON.parse(localStorage.getItem('unLoggedCart') !)
-      if(cart.some( (product:any) => product.productId === p_id)){
-        cart.map( (product:any) => product.productId === p_id ? product.quantity++ : product)
-        localStorage.setItem('unLoggedCart' , JSON.stringify(cart))
-      }else{
-      cart.push( {productId: p_id ,quantity: 1})
-              localStorage.setItem('unLoggedCart' , JSON.stringify(cart))
-      }
-
-    }else{
-      localStorage.setItem('unLoggedCart' ,JSON.stringify([{productId: p_id ,quantity: 1}]))
-    }
+    this._CartService.AddGuestProductToCart(p_id);
+    this._ToastrService.success('Product added to cart', 'Add To Cart');
   }
+}
+
+toggleWishlist(productId: string, event: Event): void {
+  event.stopPropagation();
+  const isLoggedIn = this._CookieService.check('token') || this._CookieService.check('userToken');
+
+  if (!isLoggedIn) {
+    if (this._WishlistService.isSaved(productId)) {
+      this._WishlistService.removeGuestProduct(productId);
+      this._ToastrService.info('Removed from wishlist', 'Wishlist');
+    } else {
+      this._WishlistService.addGuestProduct(productId);
+      this._ToastrService.success('Added to wishlist', 'Wishlist');
+    }
+    return;
+  }
+
+  const request = this._WishlistService.isSaved(productId)
+    ? this._WishlistService.RemoveProductFromWishlist(productId)
+    : this._WishlistService.AddProductToWishlist(productId);
+
+  request.subscribe({
+    next: (res) => {
+      if (this._WishlistService.isSaved(productId)) {
+        this._WishlistService.setProductIds(this._WishlistService.productIds().filter((id) => id !== productId));
+        this._ToastrService.info(res.message || 'Removed from wishlist', 'Wishlist');
+      } else {
+        this._WishlistService.setProductIds([...this._WishlistService.productIds(), productId]);
+        this._ToastrService.success(res.message || 'Added to wishlist', 'Wishlist');
+      }
+    },
+    error: (err) => this._ToastrService.error(err.error?.message || 'Could not update wishlist', 'Wishlist'),
+  });
 }
 
 

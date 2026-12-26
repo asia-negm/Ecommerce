@@ -133,10 +133,10 @@
 
                 <!-- Secondary Action Buttons (Wishlist & Share) -->
                 <div class="flex items-center gap-3">
-                    <button type="button"
+                    <button type="button" (click)="toggleWishlist()"
                         class="flex-1 border border-gray-200 hover:border-gray-300 hover:bg-gray-50 text-gray-700 font-medium py-2.5 px-4 rounded-xl flex items-center justify-center gap-2 text-sm transition-all shadow-xs cursor-pointer">
-                        <i class="fa-regular fa-heart text-gray-500 text-sm"></i>
-                        <span>Add to Wishlist</span>
+                        <i class="fa-heart text-sm" [class.fa-solid]="_WishlistService.isSaved(pDetails()._id)" [class.fa-regular]="!_WishlistService.isSaved(pDetails()._id)" [class.text-red-500]="_WishlistService.isSaved(pDetails()._id)" [class.text-gray-500]="!_WishlistService.isSaved(pDetails()._id)"></i>
+                        <span>{{ _WishlistService.isSaved(pDetails()._id) ? 'Saved to Wishlist' : 'Add to Wishlist' }}</span>
                     </button>
 
                     <button type="button" aria-label="Share product"

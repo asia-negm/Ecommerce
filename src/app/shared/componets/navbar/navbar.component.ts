@@ -23,10 +23,13 @@ export class NavbarComponent implements OnInit   {
   cartBage = computed( ()=> this._CartService.count())
 
    ngOnInit(): void {
-    if(this._CookieService.get('userToken')){
+    if(this._CookieService.check('token') || this._CookieService.check('userToken')){
       this._AuthService.isLogging.set(true)
       this._AuthService.decodeToken()
       this._CartService.getCount()
+    } else {
+      const guestItems = this._CartService.GetGuestCart();
+      this._CartService.count.set(guestItems.reduce((total, item) => total + item.quantity, 0));
     }
     this._Flowbite.loadFlowbite((flowbite) => {
       initFlowbite();

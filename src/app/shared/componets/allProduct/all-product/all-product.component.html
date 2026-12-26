@@ -9,9 +9,14 @@
              <div [routerLink]="['/p-details' , product.id]">
                  <!-- Quick Action Icons -->
                 <div class="absolute top-3 right-3 z-10 flex flex-col gap-1.5">
-                    <button type="button" aria-label="Add to Wishlist"
-                        class="w-7 h-7 bg-white dark:bg-gray-700 rounded-full border border-gray-100 dark:border-gray-600 shadow-xs flex items-center justify-center text-gray-400 hover:text-red-500 hover:border-red-200 transition-colors">
-                        <i class="fa-regular fa-heart text-xs"></i>
+                    <button type="button" [attr.aria-label]="_WishlistService.isSaved(product._id) ? 'Remove from Wishlist' : 'Add to Wishlist'"
+                        [attr.aria-pressed]="_WishlistService.isSaved(product._id)"
+                        (click)="toggleWishlist(product._id, $event)"
+                        class="w-7 h-7 bg-white dark:bg-gray-700 rounded-full border border-gray-100 dark:border-gray-600 shadow-xs flex items-center justify-center hover:text-red-500 transition-colors"
+                        [class.text-red-500]="_WishlistService.isSaved(product._id)"
+                        [class.text-gray-400]="!_WishlistService.isSaved(product._id)"
+                        >
+                        <i [class.fa-solid]="_WishlistService.isSaved(product._id)" [class.fa-regular]="!_WishlistService.isSaved(product._id)" class="fa-heart text-xs"></i>
                     </button>
                     <button type="button" aria-label="Compare"
                         class="w-7 h-7 bg-white dark:bg-gray-700 rounded-full border border-gray-100 dark:border-gray-600 shadow-xs flex items-center justify-center text-gray-400 hover:text-emerald-600 hover:border-emerald-200 transition-colors">

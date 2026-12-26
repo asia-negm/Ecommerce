@@ -48,7 +48,7 @@ GetAllProducts(){
 }
 
 addToProduct(p_id:string){
-  if(this._CookieService.get('userToken')){
+  if(this._CookieService.check('token') || this._CookieService.check('userToken')){
     this._CartService.AddProductToCart(p_id).subscribe({
       next:(res)=>{
         this._ToastrService.success(res.message , 'Add To Cart')
@@ -57,20 +57,8 @@ addToProduct(p_id:string){
     })
 
   }else{
-    let unLoggedCart = localStorage.getItem('unLoggedCart')
-    if(unLoggedCart){
-      let cart = JSON.parse(localStorage.getItem('unLoggedCart') !)
-      if(cart.some( (product:any) => product.productId === p_id)){
-        cart.map( (product:any) => product.productId === p_id ? product.quantity++ : product)
-        localStorage.setItem('unLoggedCart' , JSON.stringify(cart))
-      }else{
-      cart.push( {productId: p_id ,quantity: 1})
-              localStorage.setItem('unLoggedCart' , JSON.stringify(cart))
-      }
-
-    }else{
-      localStorage.setItem('unLoggedCart' ,JSON.stringify([{productId: p_id ,quantity: 1}]))
-    }
+    this._CartService.AddGuestProductToCart(p_id);
+    this._ToastrService.success('Product added to cart', 'Add To Cart');
   }
 }
 

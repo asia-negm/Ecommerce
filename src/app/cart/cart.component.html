@@ -106,7 +106,7 @@
                                 <div class="ml-auto min-w-[52px] text-right sm:ml-0">
                                     <small class="block text-[9px] text-slate-400">Total</small>
                                     <strong class="text-sm">
-                                        {{ item.price * item.product.quantity }}
+                                        {{ item.price * item.count }}
                                         <small class="text-[9px] font-normal text-slate-400"> EGP</small>
                                     </strong>
                                 </div>
@@ -177,12 +177,20 @@
                             Apply Promo Code
                         </button>
 
-                        <button [routerLink]="['/payment' , CartDetails().cartId]"
-                            class="mt-2 h-9 w-full rounded-lg bg-green-700 text-xs font-semibold text-white shadow-sm hover:bg-green-800"
-                            type="button">
-                            <i class="fa-solid fa-lock mr-1.5"></i>
-                            Secure Checkout
-                        </button>
+                        @if (isGuest()) {
+                            <a routerLink="/login"
+                                class="mt-2 flex h-9 w-full items-center justify-center rounded-lg bg-green-700 text-xs font-semibold text-white shadow-sm hover:bg-green-800">
+                                <i class="fa-solid fa-lock mr-1.5"></i>
+                                Sign in to Checkout
+                            </a>
+                        } @else {
+                            <button [routerLink]="['/payment' , CartDetails().cartId]"
+                                class="mt-2 h-9 w-full rounded-lg bg-green-700 text-xs font-semibold text-white shadow-sm hover:bg-green-800"
+                                type="button">
+                                <i class="fa-solid fa-lock mr-1.5"></i>
+                                Secure Checkout
+                            </button>
+                        }
 
                         <!-- Checkout Benefits -->
                         <div class="flex justify-center gap-3 pt-3 text-[9px] text-slate-500">
@@ -226,49 +234,4 @@
         }
     </div>
 
-    <!-- Shopping Benefits -->
-    <section
-        class="-mx-3 mt-5 grid grid-cols-2 gap-3 bg-green-50 px-4 py-4 sm:-mx-5 sm:grid-cols-4 sm:px-6 lg:-mx-8 lg:px-[max(calc((100vw-1152px)/2),2rem)]"
-        aria-label="Shopping benefits">
-
-        <div class="flex items-center gap-2">
-            <span class="grid size-8 shrink-0 place-items-center rounded-lg bg-green-100 text-green-700">
-                <i class="fa-solid fa-truck-fast text-xs"></i>
-            </span>
-            <p>
-                <strong class="block text-[11px] font-semibold text-slate-700">Free Shipping</strong>
-                <small class="text-[9px] text-slate-500">On orders over 500 EGP</small>
-            </p>
-        </div>
-
-        <div class="flex items-center gap-2">
-            <span class="grid size-8 shrink-0 place-items-center rounded-lg bg-green-100 text-green-700">
-                <i class="fa-solid fa-rotate-left text-xs"></i>
-            </span>
-            <p>
-                <strong class="block text-[11px] font-semibold text-slate-700">Easy Returns</strong>
-                <small class="text-[9px] text-slate-500">14-day return policy</small>
-            </p>
-        </div>
-
-        <div class="flex items-center gap-2">
-            <span class="grid size-8 shrink-0 place-items-center rounded-lg bg-green-100 text-green-700">
-                <i class="fa-solid fa-shield-halved text-xs"></i>
-            </span>
-            <p>
-                <strong class="block text-[11px] font-semibold text-slate-700">Secure Payment</strong>
-                <small class="text-[9px] text-slate-500">100% secure checkout</small>
-            </p>
-        </div>
-
-        <div class="flex items-center gap-2">
-            <span class="grid size-8 shrink-0 place-items-center rounded-lg bg-green-100 text-green-700">
-                <i class="fa-solid fa-headset text-xs"></i>
-            </span>
-            <p>
-                <strong class="block text-[11px] font-semibold text-slate-700">24/7 Support</strong>
-                <small class="text-[9px] text-slate-500">Contact us anytime</small>
-            </p>
-        </div>
-    </section>
 </div>

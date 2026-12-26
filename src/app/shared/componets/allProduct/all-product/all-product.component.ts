@@ -1,4 +1,4 @@
-import { Component, inject, input, InputSignal, signal } from '@angular/core';
+import { Component, inject, input, InputSignal, OnChanges, signal, SimpleChanges } from '@angular/core';
 import { ProductsService } from '../../../../core/services/products.service';
 import { CartService } from '../../../../core/services/cart/cart.service';
 import { ToastrService } from 'ngx-toastr';
@@ -15,7 +15,7 @@ import { WishlistService } from '../../../../core/services/wishlist/wishlist.ser
   styleUrl: './all-product.component.css',
   templateUrl: './all-product.component.html',
 })
-export class AllProductComponent {
+export class AllProductComponent implements OnChanges {
   private _ProductsService = inject(ProductsService);
   private _CartService = inject(CartService)
   private _ToastrService = inject(ToastrService)
@@ -23,13 +23,21 @@ export class AllProductComponent {
   readonly _WishlistService = inject(WishlistService)
   private _NgxSpinnerService = inject(NgxSpinnerService)
   products = signal<IProducts[]>([]);
+  private allProducts = signal<IProducts[]>([]);
+  isLoaded = signal(false);
+  private hasRequestedProducts = false;
 
     flag:InputSignal<boolean> = input.required()
+    categoryId = input<string | null>(null)
 
 
 ngOnInit(): void {
  this.loadWishlistState()
- this.GetAllProducts()
+ if (!this.hasRequestedProducts) this.GetAllProducts()
+}
+
+ngOnChanges(changes: SimpleChanges): void {
+  if (changes['categoryId'] && this.hasRequestedProducts) this.GetAllProducts();
 }
 
 loadWishlistState(): void {
@@ -47,20 +55,40 @@ loadWishlistState(): void {
 }
 
 GetAllProducts(){
+  this.hasRequestedProducts = true;
   this._NgxSpinnerService.show()
-  this._ProductsService.GetAllProducts().subscribe({
+  const categoryId = this.categoryId();
+  const request = categoryId
+    ? this._ProductsService.GetProductsByCategory(categoryId)
+    : this._ProductsService.GetAllProducts();
+  this.isLoaded.set(false);
+
+  request.subscribe({
     next:(res)=>{
       console.log(res)
-      this.products.set(res.data)
+      this.allProducts.set(res.data ?? [])
+      this.applyCategoryFilter()
+      this.isLoaded.set(true)
         this._NgxSpinnerService.hide()
 
 
     },
     error:(err)=> {
       console.log(err)
+      this.isLoaded.set(true)
+      this._NgxSpinnerService.hide()
 
     },
   })
+}
+
+private applyCategoryFilter(): void {
+  const categoryId = this.categoryId();
+  const allProducts = this.allProducts();
+  this.products.set(categoryId
+    ? allProducts.filter((product) => product.category?._id === categoryId)
+    : allProducts
+  );
 }
 
 addToProduct(p_id:string){

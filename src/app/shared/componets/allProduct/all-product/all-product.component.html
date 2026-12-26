@@ -1,11 +1,24 @@
 <section class="py-8 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-    <!-- Products Grid (Tailwind Display Grid) -->
+  @if (!isLoaded()) {
+    <p class="py-12 text-center text-slate-500" role="status">Loading products...</p>
+  } @else if (products().length === 0) {
+    <div class="grid min-h-[28rem] justify-items-center content-center gap-4 text-center">
+      <span class="grid size-16 place-items-center rounded-full bg-slate-100 text-2xl text-slate-400">
+        <i class="fa-solid fa-box-open" aria-hidden="true"></i>
+      </span>
+      <h2 class="text-xl font-bold text-slate-900">No Products Found</h2>
+      <p class="text-slate-500">No products match your current filters.</p>
+      <a routerLink="/shop" class="mt-2 rounded-xl bg-emerald-600 px-6 py-3 font-semibold text-white hover:bg-emerald-700">
+        View All Products
+      </a>
+    </div>
+  } @else {
     <p class="mb-7 text-gray-600">Showing {{ products().length }} products</p>
     <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-5">
       @for(product of  products() ; track product._id ){
         @if(!flag() || product.ratingsAverage > 4){
 
-            <div class="group relative bg-white border border-gray-100  rounded-2xl p-3.5 shadow-xs hover:shadow-md transition-shadow duration-300 flex flex-col justify-between">
+            <div class="group relative bg-white border border-gray-100 rounded-2xl p-3.5 shadow-xs hover:-translate-y-1 hover:border-emerald-200 hover:shadow-lg transition-all duration-300 flex flex-col justify-between">
              <div [routerLink]="['/p-details' , product.id]">
                  <!-- Quick Action Icons -->
                 <div class="absolute top-3 right-3 z-10 flex flex-col gap-1.5">
@@ -30,14 +43,14 @@
 
                 <!-- Product Image -->
                 <div class="w-full aspect-square flex items-center justify-center overflow-hidden mb-3 pt-2">
-                    <img class="w-full" [src]="product.imageCover" alt="">
+                    <img class="w-full transition-transform duration-300 group-hover:scale-105" [src]="product.imageCover" alt="">
                 </div>
 
                 <!-- Product Info -->
                 <div>
-                    <span class="text-xs text-gray-400 dark:text-gray-400 font-medium">{{product.category.name}}</span>
+                    <span class="text-xs text-gray-500 font-medium transition-colors duration-200 group-hover:text-emerald-700">{{product.category.name}}</span>
                     <h3
-                        class="text-sm font-semibold text-gray-800 dark:text-gray-100 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors cursor-pointer truncate mt-0.5">
+                        class="text-sm font-semibold text-slate-900 group-hover:text-emerald-700 transition-colors duration-200 cursor-pointer truncate mt-0.5">
                         {{product.title}}
                     </h3>
 
@@ -60,7 +73,7 @@
                 </div>
 
                 <div class="flex items-center justify-between mt-3 pt-1">
-                    <span class="text-base font-bold text-gray-900 dark:text-white">{{product.price |currency:'GBP'}}</span>
+                    <span class="text-base font-bold text-slate-900 transition-colors duration-200 group-hover:text-emerald-700">{{product.price |currency:'GBP'}}</span>
                     <button (click)="addToProduct(product._id)" type="button" aria-label="Add to cart"
                         class="w-8 h-8 rounded-full bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white flex items-center justify-center transition-all shadow-xs cursor-pointer">
                         <i class="fa-solid fa-plus text-xs"></i>
@@ -74,4 +87,5 @@
 
 
     </div>
+  }
 </section>

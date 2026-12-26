@@ -11,6 +11,11 @@ export class ProductsService {
     return this._HttpClient.get(`${environment.baseURL}/api/v1/products`)
   }
 
+  GetProductsByCategory(categoryId: string): Observable<any> {
+    const encodedCategoryId = encodeURIComponent(categoryId);
+    return this._HttpClient.get(`${environment.baseURL}/api/v1/products?category=${encodedCategoryId}&limit=100`);
+  }
+
   GetSpecificProducts(pId:string):Observable<any>{
         return this._HttpClient.get(`${environment.baseURL}/api/v1/products/${pId}`)
 

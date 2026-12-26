@@ -1,1 +1,38 @@
-<p>c-details works!</p>
+<section class="category-results-hero" aria-labelledby="category-results-title">
+  <div class="category-results-hero__content">
+    <nav class="category-results-hero__breadcrumb" aria-label="Breadcrumb">
+      <a routerLink="/home">Home</a>
+      <span aria-hidden="true">/</span>
+      <a routerLink="/categories">Categories</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{{ category()?.name || 'Category' }}</span>
+    </nav>
+
+    <div class="category-results-hero__heading">
+      <span class="category-results-hero__icon" aria-hidden="true">
+        @if (category()?.image) {
+          <img [src]="category()?.image" [alt]="category()?.name" />
+        } @else {
+          <i class="fa-solid fa-layer-group"></i>
+        }
+      </span>
+      <div>
+        <h1 id="category-results-title">{{ category()?.name || 'Category Products' }}</h1>
+        <p>Browse products in {{ category()?.name || 'this category' }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main class="category-results-content">
+  <div class="category-active-filter">
+    <span><i class="fa-solid fa-filter" aria-hidden="true"></i> Active Filters:</span>
+    <span class="category-filter-chip">
+      <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+      {{ category()?.name || 'Category' }}
+    </span>
+    <a routerLink="/shop">Clear all</a>
+  </div>
+
+  <app-all-product [flag]="false" [categoryId]="categoryId()"></app-all-product>
+</main>

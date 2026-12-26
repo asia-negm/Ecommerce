@@ -6,6 +6,8 @@ import { CookieService } from 'ngx-cookie-service';
 import { AuthService } from '../../../core/services/Auth/auth.service';
 import { LoggedUser } from '../../../core/models/logged-user.IloggedUser';
 import { CartService } from '../../../core/services/cart/cart.service';
+import { CategoriesService } from '../../../core/services/Categories/categories.service';
+import { Category } from '../../../core/models/product/iproducts.interface';
 
 @Component({
   imports: [RouterLink , RouterLinkActive],
@@ -18,11 +20,18 @@ export class NavbarComponent implements OnInit   {
   private _AuthService =inject(AuthService);
   private _CookieService = inject(CookieService);
   private _CartService = inject(CartService)
+  private _CategoriesService = inject(CategoriesService)
+  categories = signal<Category[]>([])
   isLogged = computed( ()=> this._AuthService.isLogging() )
   userDetails = computed( ()=> this._AuthService.userOnfo)
   cartBage = computed( ()=> this._CartService.count())
 
    ngOnInit(): void {
+    this._CategoriesService.GetAllCategories().subscribe({
+      next: (res) => this.categories.set(res.data ?? []),
+      error: () => this.categories.set([]),
+    });
+
     if(this._CookieService.check('token') || this._CookieService.check('userToken')){
       this._AuthService.isLogging.set(true)
       this._AuthService.decodeToken()

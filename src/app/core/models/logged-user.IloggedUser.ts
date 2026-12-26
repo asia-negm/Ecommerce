@@ -5,3 +5,10 @@ export interface LoggedUser {
   iat:number
   exp:number
 }
+export interface SignUp {
+  name: string
+  email: string
+  password: string
+  rePassword: string
+  phone: string
+}

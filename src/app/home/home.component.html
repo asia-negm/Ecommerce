@@ -1,26 +1,5 @@
 <app-home-slider></app-home-slider>
 
-<section class="bg-slate-50 px-4 py-8 sm:px-6 lg:px-8">
-  <div class="mx-auto grid max-w-7xl grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-    <div class="flex items-center gap-4 rounded-2xl border border-slate-100 bg-white p-5 shadow-sm">
-      <span class="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-blue-50 text-2xl text-blue-500"><i class="fa-solid fa-truck"></i></span>
-      <div><h3 class="font-bold text-slate-900">Free Shipping</h3><p class="text-sm text-slate-500">On orders over 500 EGP</p></div>
-    </div>
-    <div class="flex items-center gap-4 rounded-2xl border border-slate-100 bg-white p-5 shadow-sm">
-      <span class="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-emerald-50 text-2xl text-emerald-500"><i class="fa-solid fa-shield-halved"></i></span>
-      <div><h3 class="font-bold text-slate-900">Secure Payment</h3><p class="text-sm text-slate-500">100% secure transactions</p></div>
-    </div>
-    <div class="flex items-center gap-4 rounded-2xl border border-slate-100 bg-white p-5 shadow-sm">
-      <span class="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-orange-50 text-2xl text-orange-500"><i class="fa-solid fa-rotate-left"></i></span>
-      <div><h3 class="font-bold text-slate-900">Easy Returns</h3><p class="text-sm text-slate-500">14-day return policy</p></div>
-    </div>
-    <div class="flex items-center gap-4 rounded-2xl border border-slate-100 bg-white p-5 shadow-sm">
-      <span class="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-purple-50 text-2xl text-purple-500"><i class="fa-solid fa-headset"></i></span>
-      <div><h3 class="font-bold text-slate-900">24/7 Support</h3><p class="text-sm text-slate-500">Dedicated support team</p></div>
-    </div>
-  </div>
-</section>
-
 <app-home-category></app-home-category>
 
 <section class="mx-auto grid max-w-7xl grid-cols-1 gap-6 px-4 py-8 sm:px-6 lg:grid-cols-2 lg:px-8 lg:py-12">
@@ -41,3 +20,75 @@
 </section>
 
 <app-all-product [flag]="false"></app-all-product>
+
+<section class="mx-auto my-10 grid max-w-7xl gap-8 rounded-[2rem] border border-emerald-100 bg-gradient-to-br from-emerald-50 via-white to-teal-50 p-6 shadow-sm sm:my-14 sm:p-10 lg:grid-cols-[1.65fr_1fr] lg:gap-10 lg:p-14" aria-label="Newsletter and mobile app">
+  <div class="flex flex-col justify-center">
+    <div class="mb-5 flex items-center gap-4">
+      <span class="grid size-14 place-items-center rounded-2xl bg-emerald-500 text-2xl text-white shadow-lg shadow-emerald-500/20">
+        <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+      </span>
+      <div>
+        <p class="font-semibold tracking-wide text-emerald-600">NEWSLETTER</p>
+        <p class="text-sm text-slate-500">50,000+ subscribers</p>
+      </div>
+    </div>
+
+    <h2 class="text-3xl font-extrabold leading-tight text-slate-900 sm:text-4xl">
+      Get the Freshest Updates<br />
+      <span class="text-emerald-600">Delivered Free</span>
+    </h2>
+    <p class="mt-4 text-lg text-slate-600">
+      Weekly recipes, seasonal offers &amp; exclusive member perks.
+    </p>
+
+    <div class="mt-6 flex flex-wrap gap-3">
+      <span class="inline-flex items-center gap-2 rounded-full border border-emerald-100 bg-white px-4 py-2.5 text-sm text-slate-700 shadow-sm">
+        <i class="fa-solid fa-leaf text-emerald-600" aria-hidden="true"></i> Fresh Picks Weekly
+      </span>
+      <span class="inline-flex items-center gap-2 rounded-full border border-emerald-100 bg-white px-4 py-2.5 text-sm text-slate-700 shadow-sm">
+        <i class="fa-solid fa-truck text-emerald-600" aria-hidden="true"></i> Free Delivery Codes
+      </span>
+      <span class="inline-flex items-center gap-2 rounded-full border border-emerald-100 bg-white px-4 py-2.5 text-sm text-slate-700 shadow-sm">
+        <i class="fa-solid fa-tag text-emerald-600" aria-hidden="true"></i> Members-Only Deals
+      </span>
+    </div>
+
+    <form class="mt-7 flex flex-col gap-3 sm:flex-row" (submit)="$event.preventDefault()">
+      <label class="sr-only" for="newsletter-email">Email address</label>
+      <input
+        id="newsletter-email"
+        type="email"
+        placeholder="you@example.com"
+        autocomplete="email"
+        class="min-h-14 min-w-0 flex-1 rounded-2xl border border-slate-200 bg-white px-5 text-slate-800 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-emerald-500 focus:ring-4 focus:ring-emerald-100"
+      />
+      <button type="submit" class="inline-flex min-h-14 items-center justify-center gap-3 rounded-2xl bg-emerald-600 px-7 font-bold text-white shadow-lg shadow-emerald-600/20 transition hover:bg-emerald-700">
+        Subscribe <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+      </button>
+    </form>
+    <p class="mt-3 text-sm text-slate-500">✨ Unsubscribe anytime. No spam, ever.</p>
+  </div>
+
+  <aside class="flex flex-col justify-center rounded-[1.75rem] bg-gradient-to-br from-slate-900 to-slate-800 p-7 text-white sm:p-9">
+    <span class="mb-5 inline-flex w-fit items-center gap-2 rounded-full border border-emerald-500/40 bg-emerald-500/10 px-4 py-2 text-sm font-semibold text-emerald-400">
+      <i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i> MOBILE APP
+    </span>
+    <h2 class="text-2xl font-bold">Shop Faster on Our App</h2>
+    <p class="mt-4 text-slate-300">Get app-exclusive deals &amp; 15% off your first order.</p>
+
+    <div class="mt-7 grid gap-3">
+      <a href="https://www.apple.com/app-store/" target="_blank" rel="noopener noreferrer" class="flex min-h-16 items-center gap-4 rounded-2xl border border-white/10 bg-white/10 px-5 transition hover:bg-white/15">
+        <i class="fa-brands fa-apple text-2xl" aria-hidden="true"></i>
+        <span><small class="block text-xs text-slate-400">DOWNLOAD ON</small><strong>App Store</strong></span>
+      </a>
+      <a href="https://play.google.com/store" target="_blank" rel="noopener noreferrer" class="flex min-h-16 items-center gap-4 rounded-2xl border border-white/10 bg-white/10 px-5 transition hover:bg-white/15">
+        <i class="fa-brands fa-google-play text-xl" aria-hidden="true"></i>
+        <span><small class="block text-xs text-slate-400">GET IT ON</small><strong>Google Play</strong></span>
+      </a>
+    </div>
+
+    <p class="mt-7 text-sm text-slate-300">
+      <span class="text-amber-400">★★★★★</span>&nbsp; 4.9 · 100K+ downloads
+    </p>
+  </aside>
+</section>

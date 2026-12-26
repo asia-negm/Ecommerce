@@ -1,1 +1,45 @@
-<p>categories works!</p>
+<section class="categories-hero" aria-labelledby="categories-title">
+  <div class="categories-hero__content">
+    <nav class="categories-hero__breadcrumb" aria-label="Breadcrumb">
+      <a href="/home">Home</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Categories</span>
+    </nav>
+
+    <div class="categories-hero__heading">
+      <span class="categories-hero__icon" aria-hidden="true">
+        <i class="fa-solid fa-layer-group"></i>
+      </span>
+      <div>
+        <h1 id="categories-title">All Categories</h1>
+        <p>Browse our wide range of product categories</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main class="categories-content">
+  @if (isLoading()) {
+    <p class="categories-status" role="status">Loading categories...</p>
+  } @else if (errorMessage()) {
+    <p class="categories-status categories-status--error" role="alert">{{ errorMessage() }}</p>
+  } @else if (categories().length === 0) {
+    <p class="categories-status">No categories found.</p>
+  } @else {
+    <section class="categories-grid" aria-label="All product categories">
+      @for (category of categories(); track category._id) {
+        <article class="category-card">
+          <div class="category-card__image-wrap">
+            <img
+              [src]="category.image"
+              [alt]="category.name"
+              class="category-card__image"
+              loading="lazy"
+            />
+          </div>
+          <h2>{{ category.name }}</h2>
+        </article>
+      }
+    </section>
+  }
+</main>

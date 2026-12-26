@@ -1,7 +1,51 @@
 <app-navbar/>
-<div class=" m-1 p-1">
+<div>
   <router-outlet />
 </div>
+
+<section class="bg-emerald-50 px-4 py-6 sm:px-6 lg:px-8" aria-label="Shopping benefits">
+  <div class="mx-auto grid max-w-7xl grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
+    <div class="flex items-center gap-3">
+      <span class="grid size-12 shrink-0 place-items-center rounded-xl bg-emerald-100 text-xl text-emerald-600">
+        <i class="fa-solid fa-truck" aria-hidden="true"></i>
+      </span>
+      <div>
+        <h2 class="font-semibold text-slate-900">Free Shipping</h2>
+        <p class="text-sm text-slate-600">On orders over 500 EGP</p>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-3">
+      <span class="grid size-12 shrink-0 place-items-center rounded-xl bg-emerald-100 text-xl text-emerald-600">
+        <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+      </span>
+      <div>
+        <h2 class="font-semibold text-slate-900">Easy Returns</h2>
+        <p class="text-sm text-slate-600">14-day return policy</p>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-3">
+      <span class="grid size-12 shrink-0 place-items-center rounded-xl bg-emerald-100 text-xl text-emerald-600">
+        <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+      </span>
+      <div>
+        <h2 class="font-semibold text-slate-900">Secure Payment</h2>
+        <p class="text-sm text-slate-600">100% secure checkout</p>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-3">
+      <span class="grid size-12 shrink-0 place-items-center rounded-xl bg-emerald-100 text-xl text-emerald-600">
+        <i class="fa-solid fa-headset" aria-hidden="true"></i>
+      </span>
+      <div>
+        <h2 class="font-semibold text-slate-900">24/7 Support</h2>
+        <p class="text-sm text-slate-600">Contact us anytime</p>
+      </div>
+    </div>
+  </div>
+</section>
 
 <app-footer/>
 <ngx-spinner type="ball-scale-multiple"></ngx-spinner>

@@ -10,6 +10,30 @@
   font-weight: 500;
 }
 
+.password-label-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.password-label-row .field-label {
+  margin-bottom: 0.375rem;
+}
+
+.password-reset-link {
+  margin-bottom: 0.375rem;
+  color: #15803d;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.password-reset-link:hover {
+  text-decoration: underline;
+}
+
 .field-wrap {
   position: relative;
 }

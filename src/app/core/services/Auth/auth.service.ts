@@ -43,4 +43,8 @@ export class AuthService {
  this.userOnfo.set(jwtDecode(this._CookieService.get('userToken')))
  }
   }
+
+ForgotPassword(formData:{email :string}):Observable<any>{
+  return this._HttpClient.post(`${environment.baseURL}/api/v1/auth/forgotPasswords` , formData)
+}
 }

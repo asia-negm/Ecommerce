@@ -1,7 +1,7 @@
 import { Component, inject, input, InputSignal, OnChanges, signal, SimpleChanges } from '@angular/core';
 import { ProductsService } from '../../../../core/services/products.service';
 import { CartService } from '../../../../core/services/cart/cart.service';
-import { ToastrService } from 'ngx-toastr';
+import { ToastrService } from '@openng/ngx-toastr';
 import { CookieService } from 'ngx-cookie-service';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { IProducts } from '../../../../core/models/product/iproducts.interface';

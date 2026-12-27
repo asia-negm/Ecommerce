@@ -6,7 +6,7 @@ import { provideHttpClient, withInterceptors, withXhr } from '@angular/common/ht
 import {CookieService} from 'ngx-cookie-service';
 import { headerInterceptor } from './core/services/flowbite/interceptors/header/header-interceptor';
 import { CarouselModule } from 'ngx-owl-carousel-o';
-import { provideToastr } from 'ngx-toastr';
+import { provideToastr } from '@openng/ngx-toastr';
 import { errorInterceptor } from './core/interceptors/error-interceptor';
 import { ngxSpinnerInterceptor, NgxSpinnerModule } from "ngx-spinner";
 

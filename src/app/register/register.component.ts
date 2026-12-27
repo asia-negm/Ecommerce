@@ -2,7 +2,7 @@ import { Component, signal } from '@angular/core';
 import {AbstractControl, FormControl,FormGroup, ReactiveFormsModule, Validators,} from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../core/services/Auth/auth.service';
-import { ToastrService } from 'ngx-toastr';
+import { ToastrService } from '@openng/ngx-toastr';
 
 @Component({
   imports: [ReactiveFormsModule, RouterLink],

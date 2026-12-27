@@ -4,7 +4,7 @@ import { ProductsService } from '../core/services/products.service';
 import { IProducts } from '../core/models/product/iproducts.interface';
 import { CarouselModule, OwlOptions } from 'ngx-owl-carousel-o';
 import { CartService } from '../core/services/cart/cart.service';
-import { ToastrService } from 'ngx-toastr';
+import { ToastrService } from '@openng/ngx-toastr';
 import { CreateCommentComponent } from '../create-comment/create-comment.component';
 import { WishlistService } from '../core/services/wishlist/wishlist.service';
 import { CookieService } from 'ngx-cookie-service';

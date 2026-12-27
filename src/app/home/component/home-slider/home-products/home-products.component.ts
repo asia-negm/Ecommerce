@@ -4,7 +4,7 @@ import { IProducts } from '../../../../core/models/product/iproducts.interface';
 import { CurrencyPipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { CartService } from '../../../../core/services/cart/cart.service';
-import { ToastrService } from 'ngx-toastr';
+import { ToastrService } from '@openng/ngx-toastr';
 import { CookieService } from 'ngx-cookie-service';
 import {  NgxSpinnerService } from 'ngx-spinner';
 import { AllProductComponent } from '../../../../shared/componets/allProduct/all-product/all-product.component';

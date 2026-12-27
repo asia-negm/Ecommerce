@@ -3,7 +3,7 @@ import { Component, inject, OnInit, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CartService } from '../core/services/cart/cart.service';
 import { ICart } from '../core/models/cart/icart.interface';
-import { ToastrService } from 'ngx-toastr';
+import { ToastrService } from '@openng/ngx-toastr';
 import { CookieService } from 'ngx-cookie-service';
 import { ProductsService } from '../core/services/products.service';
 import { IProducts } from '../core/models/product/iproducts.interface';
